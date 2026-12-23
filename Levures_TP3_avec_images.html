@@ -101,4 +101,34 @@ $('course').addEventListener('click',openCourse);$('openCourse').addEventListene
 const ytBell=$('ytBell');if(ytBell)ytBell.addEventListener('click',()=>{ytBell.classList.add('is-tip');setTimeout(()=>ytBell.classList.remove('is-tip'),5200);});
 window.LevuresGame=window.MetaboscopeGame={questions,evaluate,status,start,selectChoice,setAnswer,move,check,next,showHome,showGame,openCourse};showHome();
 if(document.modelContext?.registerTool){const registry=document.modelContext;for(const tool of [{name:'read_levures_game',description:'Lire la question, la progression et les choix du jeu de révision.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:()=>({state:status(),question:current()||null})},{name:'answer_levures_question',description:'Sélectionner la réponse de la question courante et la vérifier. choiceIndex pour un QCM ; answers pour des associations ; order pour les indices des étapes.',inputSchema:{type:'object',properties:{choiceIndex:{type:'integer'},answers:{type:'array',items:{type:'string'}},order:{type:'array',items:{type:'integer'}}},additionalProperties:false},execute:input=>{const q=current();if(!q||locked)throw new Error('Aucune question à compléter.');if(q.type==='qcm')selectChoice(input.choiceIndex);else if(q.type==='order'){if(!Array.isArray(input.order)||input.order.length!==q.items.length||new Set(input.order).size!==q.items.length||input.order.some(v=>!Number.isInteger(v)||v<0||v>=q.items.length))throw new Error('Ordre invalide.');order=[...input.order];render();}else{if(!Array.isArray(input.answers)||input.answers.length!==q.rows.length||input.answers.some(v=>!q.options.includes(v)))throw new Error('Associations invalides.');input.answers.forEach((v,i)=>setAnswer(i,v));}check();return status();}},{name:'next_levures_question',description:'Passer à la question suivante après correction de la réponse.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:false},execute:()=>{if(!locked)throw new Error('Vérifie d’abord ta réponse.');next();return status();}}]){try{Promise.resolve(registry.registerTool(tool)).catch(()=>{});}catch{}}}
+</script><script id="mw-audience-opening">
+/* Audience Michawaro : une ouverture agrégée, sans cookies ni stockage local. */
+(function () {
+  if (location.origin !== 'https://michawaro.github.io' ||
+      navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
+      navigator.webdriver === true) return;
+  var sent = false;
+  function countOpening() {
+    if (sent || document.visibilityState !== 'visible' || document.prerendering) return;
+    sent = true;
+    document.removeEventListener('visibilitychange', countOpening);
+    document.removeEventListener('prerenderingchange', countOpening);
+    window.removeEventListener('pageshow', countOpening);
+    try {
+      fetch('https://www.michawaro.fr/wp-json/michawaro-audience/v1/opening', {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        cache: 'no-store',
+        keepalive: true,
+        body: new URLSearchParams({app: 'metaboscope'})
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', countOpening);
+  document.addEventListener('prerenderingchange', countOpening);
+  window.addEventListener('pageshow', countOpening);
+  countOpening();
+})();
 </script></body></html>
