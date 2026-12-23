@@ -59,4 +59,34 @@ function draft(){app.innerHTML=shell()+'<div class="work">'+chartPanel()+'<secti
 function model(paper){if(!$('writing').value.trim()&&!paper){$('comparison').innerHTML='<p class="notice">Rédige une réponse ou choisis l’option papier.</p>';return}let {v,t,gas,a}=ds;let parts=[0,1].map(j=>'De '+t[j]+' à '+t[j+1]+' min, la concentration en '+gas+' passe de '+fmt(v[j])+' à '+fmt(v[j+1])+' mg/L, soit '+fmt(v[j+1])+' − '+fmt(v[j])+' = '+fmt(v[j+1]-v[j])+' mg/L.');let setup=a?'Au départ, l’élodée est dans l’obscurité. On modifie son éclairage à 3 min.':'Au départ, le milieu contenant les levures est sans dioxygène ni glucose ajouté. On apporte du glucose à 4 min.';let explain=a?'Dans le noir, le rameau consomme du dioxygène par respiration. À la lumière, il en produit davantage par photosynthèse qu’il n’en consomme en respirant.':'Le CO₂ dissous est d’abord stable puis il augmente : les levures en rejettent dans le milieu. L’apparition d’éthanol en absence d’O₂ indique une fermentation alcoolique du glucose.';$('comparison').innerHTML='<h3>Une réponse possible</h3><p>'+setup+' '+parts.join(' ')+' '+explain+'</p><hr><b>Qu’as-tu réussi sans aide ?</b><div class="checks">'+['La condition de départ et le facteur modifié','Les temps et les concentrations avec leurs unités','Les deux calculs et le sens des variations','Une explication biologique liée aux observations'].map(x=>'<label><input type="checkbox" class="rubric"> '+x+'</label>').join('')+'</div><div class="actions"><button class="btn" onclick="endDraft()">Terminer mon bilan</button></div>'}
 function endDraft(){done(document.querySelectorAll('.rubric:checked').length+'/4 critères autoévalués')}
 home();
+</script><script id="mw-audience-opening">
+/* Audience Michawaro : une ouverture agrégée, sans cookies ni stockage local. */
+(function () {
+  if (location.origin !== 'https://michawaro.github.io' ||
+      navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
+      navigator.webdriver === true) return;
+  var sent = false;
+  function countOpening() {
+    if (sent || document.visibilityState !== 'visible' || document.prerendering) return;
+    sent = true;
+    document.removeEventListener('visibilitychange', countOpening);
+    document.removeEventListener('prerenderingchange', countOpening);
+    window.removeEventListener('pageshow', countOpening);
+    try {
+      fetch('https://www.michawaro.fr/wp-json/michawaro-audience/v1/opening', {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        cache: 'no-store',
+        keepalive: true,
+        body: new URLSearchParams({app: 'graphoscope'})
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', countOpening);
+  document.addEventListener('prerenderingchange', countOpening);
+  window.addEventListener('pageshow', countOpening);
+  countOpening();
+})();
 </script></html>
